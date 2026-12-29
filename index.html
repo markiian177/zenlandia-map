@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Карта сервера (1:1)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #111; color: #eee; text-align: center; padding: 24px; }
+    a.btn { display: inline-block; padding: 12px 20px; background: #2ea043; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; margin: 12px 0; }
+    img { max-width: 95vw; max-height: 75vh; border: 1px solid #333; image-rendering: pixelated; }
+  </style>
+</head>
+<body>
+  <h1>Актуальна карта світу (1:1 для Inkscape)</h1>
+  <p id="ts">Оновлення: завантаження...</p>
+  <a class="btn" href="latest.png" download="world-map.png">Завантажити latest.png</a><br>
+  <img src="latest.png" alt="Карта світу">
+  <script>
+    fetch('last_updated.txt?t=' + Date.now()).then(r => r.text()).then(t => {
+      document.getElementById('ts').textContent = 'Останнє оновлення: ' + t.trim();
+    });
+  </script>
+</body>
+</html>
